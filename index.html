@@ -356,6 +356,7 @@ label.f span.opt-l{font-weight:400;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 <script src="/theme.js"></script>
+<script src="/consent.js" defer></script>
 </head>
 <body>
 
@@ -936,7 +937,7 @@ form.addEventListener("submit",function(e){
   if(!pk.checked){ msg.className="form-msg err"; msg.textContent="Lai nosūtītu sarakstu, atzīmē piekrišanu datu apstrādei."; pk.focus(); return; }
   var btn=$("fSubmit"); btn.disabled=true; btn.textContent="Sūta…";
   fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()})
-    .then(function(r){ if(!r.ok) throw new Error(r.status); form.innerHTML='<div class="form-ok"><b>Paldies!</b> Tavs programmu saraksts ir saņemts. Mēs to nosūtīsim uz '+esc(em.value.trim())+' vienas darba dienas laikā.</div>'; })
+    .then(function(r){ if(!r.ok) throw new Error(r.status); if(window.grLead)grLead(); form.innerHTML='<div class="form-ok"><b>Paldies!</b> Tavs programmu saraksts ir saņemts. Mēs to nosūtīsim uz '+esc(em.value.trim())+' vienas darba dienas laikā.</div>'; })
     .catch(function(){ btn.disabled=false; btn.textContent="Saņemt manu sarakstu"; msg.className="form-msg err"; msg.textContent="Neizdevās nosūtīt. Pārbaudi interneta savienojumu un mēģini vēlreiz."; });
 });
 })();

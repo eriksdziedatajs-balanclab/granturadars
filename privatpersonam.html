@@ -362,6 +362,7 @@ label.f span.opt-l{font-weight:400;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 <script src="/theme.js"></script>
+<script src="/consent.js" defer></script>
 </head>
 <body>
 
@@ -469,7 +470,7 @@ label.f span.opt-l{font-weight:400;color:var(--muted)}
       </div>
       <ol class="steps5">
         <li><b>Pārbaudi, vai atbalsts tev pienākas – pirms kaut ko pērc</b><span>Siltumsūknim vai granulu katlam atbalstu dod tikai tad, ja tas aizstāj vai papildina mājā jau uzstādītu katlu (gāzes, ogļu, šķidrā kurināmā, malkas vai granulu). Gāzes, ogļu vai šķidrā kurināmā katlam vajag arī rēķinus par patēriņu pēdējos 12 mēnešos.</span></li>
-        <li><b>Atrodi uzstādītāju un saņem tāmi</b><span>Tāmē iekārtas cenai jābūt norādītai atsevišķi no darba – atbalstu dod tikai par iekārtu, ne par montāžu.</span></li>
+        <li><b>Atrodi uzstādītāju un saņem tāmi</b><span>Tāmē iekārtas cenai jābūt norādītai atsevišķi no darba – atbalstu dod par iekārtu (ar PVN), ne par montāžu. Izņēmums: zeme–ūdens siltumsūknim atbalsta arī kontūra izbūvi.</span></li>
         <li><b>Noslēdz līgumu, iekārtu nopērk un uzstāda</b><span>Bieži iekārtu piegādā pats uzstādītājs. Saglabā visus rēķinus un maksājumu apliecinājumus.</span></li>
         <li><b>Iesniedz pieteikumu ekii.lv</b><span>Vajadzīgas fotogrāfijas (jaunajai iekārtai ar redzamiem tehniskajiem datiem un sērijas numuru, vecajam katlam – arī tā jauda), uzstādītāja pieņemšanas un nodošanas akts, tāme, rēķini un maksājumu apliecinājumi. Gāzes, ogļu vai šķidrā kurināmā katlam – arī patēriņa rēķini par 12 mēnešiem.</span></li>
         <li><b>Vides investīciju fonds pieteikumu izskata un izmaksā atbalstu</b><span>Nauda tiek ieskaitīta tavā bankas kontā.</span></li>
@@ -880,7 +881,7 @@ form.addEventListener("submit",function(e){
   if(!pk.checked){ msg.className="form-msg err"; msg.textContent="Lai nosūtītu sarakstu, atzīmē piekrišanu datu apstrādei."; pk.focus(); return; }
   var btn=$("fSubmit"); btn.disabled=true; btn.textContent="Sūta…";
   fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()})
-    .then(function(r){ if(!r.ok) throw new Error(r.status); form.innerHTML='<div class="form-ok"><b>Paldies!</b> Tavs saraksts ir saņemts. Mēs to nosūtīsim uz '+esc(em.value.trim())+' vienas darba dienas laikā.</div>'; })
+    .then(function(r){ if(!r.ok) throw new Error(r.status); if(window.grLead)grLead(); form.innerHTML='<div class="form-ok"><b>Paldies!</b> Tavs saraksts ir saņemts. Mēs to nosūtīsim uz '+esc(em.value.trim())+' vienas darba dienas laikā.</div>'; })
     .catch(function(){ btn.disabled=false; btn.textContent="Saņemt manu sarakstu"; msg.className="form-msg err"; msg.textContent="Neizdevās nosūtīt. Pārbaudi interneta savienojumu un mēģini vēlreiz."; });
 });
 })();

@@ -17,6 +17,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/sub.css">
 <script src="/theme.js"></script>
+<script src="/consent.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="/" aria-label="Grantu Radars, sākums"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14304F"/><circle cx="32" cy="32" r="20" fill="none" stroke="#5FD39B" stroke-opacity=".35" stroke-width="3"/><circle cx="32" cy="32" r="11" fill="none" stroke="#5FD39B" stroke-opacity=".35" stroke-width="3"/><path d="M32 32 L32 12 A20 20 0 0 1 50.3 24 Z" fill="#5FD39B" fill-opacity=".55"/><circle cx="43" cy="22" r="4" fill="#F2B544"/></svg>Grantu Radars</a><nav aria-label="Galvenā"><a href="/">Uzņēmumiem</a><a href="/privatpersonam.html">Privātpersonām</a><a href="/programmas/">Programmu ceļveži</a><a href="/finansesana.html">Finansēšana</a><a href="/cenas.html">Cenas</a><a href="/#par-mums">Par mums</a><a class="nav-cta" href="/pieteikties.html" aria-current="page">Pieteikties</a></nav></div></header>
@@ -72,6 +73,10 @@
 <label>Pašreizējā apkure<select name="p_apkure" required><option value="">Izvēlies</option><option>Gāzes katls</option><option>Malkas vai granulu katls</option><option>Šķidrā kurināmā vai ogļu katls</option><option>Elektriskā apkure</option><option>Siltumsūknis</option><option>Centralizētā siltumapgāde</option><option>Cits</option></select></label>
 <label>Gāzes, ogļu vai šķidrā kurināmā katlam: vai ir rēķini par patēriņu pēdējos 12 mēnešos? <small>(malkai un granulām nav vajadzīgi)</small><select name="p_ceki"><option value="">Izvēlies</option><option>Jā, par visiem 12 mēnešiem</option><option>Daļēji vai mazāk par 12 mēnešiem</option><option>Nav</option><option>Neattiecas (malka, granulas, elektrība u. c.)</option></select></label>
 <label>Elektrības patēriņš <b>mēnesī</b>, kWh <small>(aptuveni; redzams elektrības rēķinā)</small><input name="p_kwh" inputmode="numeric" placeholder="Piemēram: 350"></label>
+<label>Apsildāmā platība, m² <small>(no tās atkarīga siltumsūkņa jauda)</small><input name="p_platiba" inputmode="numeric" placeholder="Piemēram: 140"></label>
+<label>Elektrības pieslēgums <small>(redzams Sadales tīkla rēķinā vai e-st.lv)</small><select name="p_pieslegums"><option value="">Izvēlies</option><option>1 fāze</option><option>3×16 A</option><option>3×20 A</option><option>3×25 A</option><option>3×32 A vai vairāk</option><option>Nezinu</option></select></label>
+<label>Plānotā iekārtas jauda<select name="p_jauda"><option value="">Izvēlies</option><option>Saules paneļi līdz 5 kW</option><option>Saules paneļi 5–10 kW</option><option>Saules paneļi 10–15 kW</option><option>Saules paneļi virs 15 kW</option><option>Akumulators līdz 10 kWh</option><option>Akumulators virs 10 kWh</option><option>Siltumsūknis līdz 8 kW</option><option>Siltumsūknis 8–12 kW</option><option>Siltumsūknis 12–16 kW</option><option>Siltumsūknis virs 16 kW</option><option>Vēl nezinu – ieteiciet lielāko, kas der manai mājai</option></select></label>
+<label>Plānotā iekārtas cena, € <small>(ja jau ir tāme; ar PVN)</small><input name="p_cena" inputmode="numeric" placeholder="Piemēram: 8500"></label>
 <label>Kā plānojat samaksāt par iekārtu?<select name="p_finansejums"><option value="">Izvēlies</option><option>Ar saviem līdzekļiem</option><option>Bigbank Energoefektivitātes kredīts</option><option>ESTO nomaksa</option><option>Vēl nezinu – ieteiciet</option></select></label>
 <label>Vai iekārtas jau nopirktas?<select name="p_nopirkts"><option value="">Izvēlies</option><option>Nē, vēl plānoju</option><option>Jā, pēc 12.09.2026</option><option>Jā, pirms 12.09.2026</option></select></label>
 </div>

@@ -18,6 +18,7 @@ p{color:var(--muted);margin:0}
 a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--go);color:var(--go-fg);text-decoration:none;font-weight:600}
 </style>
 <script src="/theme.js"></script>
+<script src="/consent.js" defer></script>
 </head>
 <body>
 <main>
@@ -35,5 +36,6 @@ a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-r
 </div>
 <a href="/">Atpakaļ uz sākumu</a>
 </main>
+<script>addEventListener("load",function(){if(window.grLead)grLead()})</script>
 </body>
 </html>

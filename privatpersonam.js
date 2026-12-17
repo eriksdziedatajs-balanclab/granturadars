@@ -11,7 +11,7 @@ window.PROGRAMMAS_PRIV = [
   { id:"h01", iest:"Vides investīciju fonds", nos:"Atjaunojamā enerģija mājsaimniecībām (EKII)", statuss:"open", lidz:"2029-12-31",
     summa:"Līdz 70% iekārtas izmaksu (Goda ģimenēm 85%). Saules paneļi ~4 000 €, akumulators 2 500 €, siltumsūknis gaiss-ūdens 3 700/4 700 €",
     termins:"Kamēr ir finansējums, līdz 31.12.2029",
-    kam:"Privātmājas īpašniekiem: saules paneļi un akumulatori, siltumsūkņi, granulu katli, saules kolektori. Atbalsts tikai par iekārtu, pieteikums pēc uzstādīšanas. Siltumsūknim jāaizstāj vai jāpapildina esošs fosilā, malkas vai granulu katls.",
+    kam:"Privātmājas īpašniekiem: saules paneļi un akumulatori, siltumsūkņi, granulu katli, saules kolektori. Atbalsts par iekārtu kopā ar PVN (zeme–ūdens siltumsūknim arī kontūra izbūvi), pieteikums pēc uzstādīšanas un apmaksas. Var maksāt arī ar nomaksu vai kredītu. Siltumsūknim jāaizstāj vai jāpapildina esošs fosilā, malkas vai granulu katls.",
     avots:"https://www.kem.gov.lv/lv/atbalsta-programma-atjaunojamo-energoresursu-izmantosanai-majsaimniecibas",
     f:{ maj:["privatmaja"], ipas:["ja"], plani:["saule","siltumsuknis"] },
     piezBerni:"Ar Goda ģimenes apliecību atbalsts ir 85%." },
