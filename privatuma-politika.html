@@ -11,7 +11,7 @@
 @font-face{font-family:"Inter";src:url(fonts/inter-600.woff) format("woff");font-weight:600;font-display:swap}
 @font-face{font-family:"Inter Display";src:url(fonts/interdisplay-800.woff) format("woff");font-weight:800;font-display:swap}
 :root{--bg:#F4F6F9;--surface:#fff;--ink:#16212D;--muted:#566475;--line:#DCE2EA;--go:#1D7A50;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0C1622;--surface:#122030;--ink:#E5ECF4;--muted:#9AAABB;--line:#22374D;--go:#5BD09A;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1622;--surface:#122030;--ink:#E5ECF4;--muted:#9AAABB;--line:#22374D;--go:#5BD09A;color-scheme:dark}}:root[data-theme="light"]{--night:#EEF2F6;--night-ink:#132030;--night-muted:#56657A;--night-line:rgba(19,32,48,.14);--signal:#1D7A50}:root[data-theme="dark"]{--bg:#0C1622;--surface:#122030;--ink:#E5ECF4;--muted:#9AAABB;--line:#22374D;--go:#5BD09A;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:760px;margin:0 auto;padding:24px max(20px,env(safe-area-inset-right,0px)) 80px max(20px,env(safe-area-inset-left,0px))}
@@ -26,6 +26,7 @@ li{margin:6px 0}
 .todo{background:#FDE7B0;color:#4A3200;padding:0 4px;border-radius:4px}
 a{color:var(--go)}
 </style>
+<script src="/theme.js"></script>
 </head>
 <body>
 <div class="wrap">
